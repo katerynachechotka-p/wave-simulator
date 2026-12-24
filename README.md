@@ -16,4 +16,4 @@ validated against analytic normal modes with FFT and eigenvalue analysis.
 - [ ] Spectrogram analysis of a synthetic chirping signal with noise, a basic tool for detecting frequency-chirping modes in plasma experiments
 
 ## Status
-In progress: 1D string done (`python src/string1d.py` shows the CFL limit). Next: the 2D square drum.
+In progress: 1D string and 2D drum done. `python string1d.py` and `python drum2d.py` show the CFL limits (r ≤ 1 on the string, r ≤ 1/√2 on the drum); `python -m pytest tests` runs 6 tests. Next: FFT validation of the drum's normal modes.
