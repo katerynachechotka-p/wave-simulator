@@ -50,3 +50,13 @@ def test_drum_edges_stay_fixed():
     u = drum2d.pluck(40)
     assert np.all(u[0, :] == 0) and np.all(u[-1, :] == 0)
     assert np.all(u[:, 0] == 0) and np.all(u[:, -1] == 0)
+
+
+def test_fft_finds_fundamental_drum_mode():
+    import fft_modes
+    N, r = 80, 0.5
+    t, signal, _ = drum2d.simulate(r, n_steps=16000, N=N)
+    omega, amp = fft_modes.spectrum(t, signal)
+    peaks = fft_modes.find_peaks(omega, amp, n_peaks=8)
+    w11 = fft_modes.grid_omega(1, 1, N, r)
+    assert np.min(np.abs(peaks - w11)) / w11 < 1e-3
