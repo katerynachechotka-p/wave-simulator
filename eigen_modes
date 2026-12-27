@@ -18,3 +18,30 @@ from scipy.sparse.linalg import eigsh
 import fft_modes
 
 
+def minus_laplacian(N, L=1.0):
+    """Sparse -lap on the (N-1) x (N-1) interior points, fixed (zero) edges."""
+    h = L / N
+    n = N - 1
+    d2 = sp.diags([-np.ones(n - 1), 2 * np.ones(n), -np.ones(n - 1)], [-1, 0, 1]) / h**2
+    eye = sp.identity(n)
+    return (sp.kron(d2, eye) + sp.kron(eye, d2)).tocsc()
+
+
+def lowest_frequencies(N, k=6, L=1.0, c=1.0):
+    lam = eigsh(minus_laplacian(N, L), k=k, sigma=0, which="LM", return_eigenvectors=False)
+    return c * np.sqrt(np.sort(lam))
+
+
+if __name__ == "__main__":
+    N = 80
+    w_eig = lowest_frequencies(N, k=6)
+    exact = [w for w, _ in fft_modes.exact_modes()]
+    # (1,2) and (2,1) share a frequency, so the eigenvalues come in pairs there.
+    print(" exact     Laplacian eigenvalue   rel. error")
+    for w in w_eig:
+        w_ex = min(exact, key=lambda e: abs(e - w))
+        print(f" {w_ex:7.4f}   {w:7.4f}               {abs(w - w_ex) / w_ex:.1e}")
+    print("\nSecond-order check: error of the (1,1) mode as the grid is refined")
+    for n in [20, 40, 80]:
+        w11 = lowest_frequencies(n, k=1)[0]
+        print(f" N = {n:3d}   error = {abs(w11 - exact[0]):.2e}")
