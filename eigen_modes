@@ -1,1 +1,20 @@
+"""
+Cross-check the drum's mode frequencies by diagonalizing the 2D Laplacian.
+
+The wave equation u_tt = c^2 lap(u) has normal modes u = phi(x, y) cos(omega t)
+with  -lap(phi) = (omega / c)^2 phi.  So the frequencies are
+    omega = c * sqrt(lambda),   lambda = eigenvalues of -lap.
+
+On the grid, -lap is built from the same 3-point D2 stencil as the QHO solver,
+using a Kronecker sum:  -lap = (-D2) (x) I + I (x) (-D2).
+This removes the time discretization, so the remaining gap to the exact
+formula is the spatial error of the stencil alone (second order in h).
+
+"""
+import numpy as np
+import scipy.sparse as sp
+from scipy.sparse.linalg import eigsh
+
+import fft_modes
+
 
