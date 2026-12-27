@@ -60,3 +60,17 @@ def test_fft_finds_fundamental_drum_mode():
     peaks = fft_modes.find_peaks(omega, amp, n_peaks=8)
     w11 = fft_modes.grid_omega(1, 1, N, r)
     assert np.min(np.abs(peaks - w11)) / w11 < 1e-3
+
+
+def test_laplacian_eigenvalues_converge_at_second_order():
+    import eigen_modes
+    exact = np.pi * np.sqrt(2)                  # (1,1) mode, L = c = 1
+    e40 = abs(eigen_modes.lowest_frequencies(40, k=1)[0] - exact)
+    e80 = abs(eigen_modes.lowest_frequencies(80, k=1)[0] - exact)
+    assert 3.5 < e40 / e80 < 4.5                # halving h divides the error by 4
+
+
+def test_degenerate_modes_come_in_pairs():
+    import eigen_modes
+    w = eigen_modes.lowest_frequencies(40, k=3)
+    assert abs(w[1] - w[2]) < 1e-8              # (1,2) and (2,1) share a frequency
