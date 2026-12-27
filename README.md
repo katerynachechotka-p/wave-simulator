@@ -16,4 +16,4 @@ validated against analytic normal modes with FFT and eigenvalue analysis.
 - [ ] Spectrogram analysis of a synthetic chirping signal with noise, a basic tool for detecting frequency-chirping modes in plasma experiments
 
 ## Status
-In progress: 1D string, 2D drum and FFT validation done. `python fft_modes.py` recovers the four lowest drum modes to within 0.03% of the grid prediction; `python -m pytest tests` runs 7 tests. Next: eigenvalue cross-check of the 2D Laplacian.
+In progress: string, drum, FFT validation and eigenvalue cross-check done. The FFT peaks and the Laplacian eigenvalues agree on the four lowest drum modes, and the eigenvalues converge at second order in the grid spacing. `python -m pytest tests` runs 9 tests. Next: spectrogram of a chirping signal.
