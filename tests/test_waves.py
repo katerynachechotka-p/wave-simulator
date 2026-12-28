@@ -74,3 +74,12 @@ def test_degenerate_modes_come_in_pairs():
     import eigen_modes
     w = eigen_modes.lowest_frequencies(40, k=3)
     assert abs(w[1] - w[2]) < 1e-8              # (1,2) and (2,1) share a frequency
+
+
+def test_spectrogram_recovers_chirp_rate():
+    import spectrogram
+    t, s = spectrogram.chirp(fs=2000.0, f0=50.0, beta=100.0)
+    tau, f_ridge, _ = spectrogram.ridge(t, s, 2000.0)
+    slope, intercept = np.polyfit(tau, f_ridge, 1)
+    assert abs(slope - 100.0) < 5.0
+    assert abs(intercept - 50.0) < 5.0
